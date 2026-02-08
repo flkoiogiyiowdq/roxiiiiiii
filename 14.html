@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roxiiiii ❤️ Valentine Film</title>
+<style>
+body {
+margin:0;
+overflow:hidden;
+font-family: Arial;
+background: radial-gradient(ellipse at bottom, #0d0d0d 0%, #1a1a1a 100%);
+color:white;
+text-align:center;
+}
+
+/* Stele pe fundal */
+.star {
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:0.8;
+animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle { 0%{opacity:0.3;} 100%{opacity:1;} }
+
+/* Inimă centrală apăsabilă */
+#heart {
+position:absolute;
+top:40%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:100px;
+cursor:pointer;
+animation:pulse 1.5s infinite;
+color:#ff4d6d;
+}
+@keyframes pulse {
+0%{transform:translate(-50%,-50%) scale(1);}
+50%{transform:translate(-50%,-50%) scale(1.3);}
+100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+/* Mesaj + poza */
+#message {
+position:absolute;
+top:55%;
+left:50%;
+transform:translateX(-50%);
+width:85%;
+font-size:20px;
+opacity:0;
+transition:opacity 2s;
+}
+#message img {
+width:80%;
+max-width:300px;
+border-radius:15px;
+margin-top:15px;
+}
+
+/* Timer */
+#timer {
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+}
+
+/* Inimioare plutitoare */
+.floating-heart {
+position:absolute;
+font-size:18px;
+animation:floatUp 6s linear forwards;
+}
+@keyframes floatUp {
+0%{transform:translateY(0); opacity:1;}
+100%{transform:translateY(-800px); opacity:0;}
+}
+
+/* Inimioare care formează inimă */
+.heart-shape {
+position:absolute;
+font-size:20px;
+opacity:0;
+}
+</style>
+</head>
+<body>
+
+<!-- Muzică YouTube -->
+<iframe id="player" width="0" height="0"
+src="https://www.youtube.com/embed/yp3fL2hNrKQ?start=21&enablejsapi=1"
+allow="autoplay"></iframe>
+
+<div id="heart">❤️</div>
+
+<div id="message">
+<div id="text"></div>
+<img src="roxi.jpg" alt="Noi ❤️">
+<div id="timer"></div>
+</div>
+
+<script>
+// ==== STELE random pe fundal ====
+for(let i=0;i<100;i++){
+const star=document.createElement("div");
+star.className="star";
+star.style.top=Math.random()*100+"%";
+star.style.left=Math.random()*100+"%";
+star.style.width=1+Math.random()*2+"px";
+star.style.height=1+Math.random()*2+"px";
+star.style.animationDuration=(1+Math.random()*2)+"s";
+document.body.appendChild(star);
+}
+
+// ==== Inimioare floating ====
+function createFloatingHeart(){
+const heart=document.createElement("div");
+heart.className="floating-heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.bottom="-20px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createFloatingHeart,300);
+
+// ==== Mesaj literă cu literă ====
+const messageText = "Pentru tine, Roxiiiii ❤️\n\nTu ești cea mai frumoasă parte din viața mea.\nCu tine fiecare zi e mai fericită.\nÎți mulțumesc că ești lângă mine.\nTe iubesc enorm!";
+
+let i=0;
+function typeText(){
+if(i<messageText.length){
+document.getElementById("text").innerHTML += messageText.charAt(i);
+i++;
+setTimeout(typeText,40);
+}
+}
+
+// ==== Timer iubire (9 iulie 2025 → 14 februarie 2026) ====
+const loveDate=new Date(2025,6,9,0,0,0);
+const valentinesDate=new Date(2026,1,14,0,0,0);
+let diffTime=valentinesDate-loveDate;
+
+function updateTimer(){
+diffTime+=1000;
+const seconds=Math.floor(diffTime/1000);
+const minutes=Math.floor(seconds/60);
+const hours=Math.floor(minutes/60);
+const days=Math.floor(hours/24);
+document.getElementById("timer").innerHTML=
+"<br>De la 9 iulie 2025 până azi te iubesc de:<br>"+
+days+" zile, "+
+(hours%24)+" ore, "+
+(minutes%60)+" minute, "+
+(seconds%60)+" secunde ❤️";
+}
+setInterval(updateTimer,1000);
+updateTimer();
+
+// ==== Click pe inimă ====
+document.getElementById("heart").addEventListener("click",()=>{
+// Muzică
+const iframe=document.getElementById("player");
+iframe.src+="&autoplay=1";
+// Ascunde inimă
+document.getElementById("heart").style.display="none";
+
+// ==== Inimioare care formează o inimă mare ====
+const centerX=window.innerWidth/2;
+const centerY=window.innerHeight*0.4;
+const hearts=[];
+for(let t=0;t<200;t++){
+const h=document.createElement("div");
+h.className="heart-shape";
+h.innerHTML="❤️";
+document.body.appendChild(h);
+hearts.push(h);
+// formează o inimă folosind formula matematică
+let angle=Math.random()*Math.PI*2;
+let radius=Math.random()*100;
+let x=centerX+radius*Math.sin(angle);
+let y=centerY-radius*Math.cos(angle)-Math.pow(radius,2)/200;
+h.style.left=centerX+"px";
+h.style.top=window.innerHeight+"px";
+h.style.opacity=1;
+setTimeout(()=>{
+h.style.transition="all 1.5s ease-out";
+h.style.left=x+"px";
+h.style.top=y+"px";
+},10);
+setTimeout(()=>{h.remove()},4000);
+}
+
+// Arată mesaj + poza
+const msg=document.getElementById("message");
+setTimeout(()=>{ msg.style.opacity="1"; typeText(); },1500);
+});
+</script>
+</body>
+</html>
